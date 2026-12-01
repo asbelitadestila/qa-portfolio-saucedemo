@@ -1,0 +1,69 @@
+name: API Tests (Newman)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "04-api-testing/**"
+      - ".github/workflows/api-tests.yml"
+  pull_request:
+  workflow_dispatch:        # run manually from the Actions tab
+  schedule:
+    - cron: "0 1 * * 1"     # every Monday 08:00 WIB
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 04-api-testing
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Newman and HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run API test suite
+        run: |
+          mkdir -p reports
+          newman run restful-booker.postman_collection.json \
+            -e restful-booker.postman_environment.json \
+            --folder "01 Health & Auth" \
+            --folder "02 Booking CRUD" \
+            --folder "03 Negative" \
+            --timeout-request 15000 \
+            -r cli,htmlextra,junit \
+            --reporter-htmlextra-export reports/api-test-report.html \
+            --reporter-htmlextra-title "Restful-Booker API Test Report" \
+            --reporter-junit-export reports/api-test-results.xml
+
+      # Requests moved into a "99 Known Issues" folder document confirmed bugs
+      # (already logged in Jira). They run and are reported, but do not fail the build.
+      - name: Run known-issue checks (non-blocking)
+        if: always()
+        continue-on-error: true
+        run: |
+          if jq -e '.item[] | select(.name == "99 Known Issues")' restful-booker.postman_collection.json > /dev/null; then
+            newman run restful-booker.postman_collection.json \
+              -e restful-booker.postman_environment.json \
+              --folder "99 Known Issues" \
+              --timeout-request 15000 \
+              -r cli,htmlextra \
+              --reporter-htmlextra-export reports/known-issues-report.html
+          else
+            echo "No '99 Known Issues' folder in the collection."
+          fi
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-reports
+          path: 04-api-testing/reports/
