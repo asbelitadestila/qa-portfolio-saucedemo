@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Restful-Booker API Tests" tests="14" time="0.126">
+  <testsuite name="01 Health &amp; Auth / API-HLTH-01 Health check returns 201" id="cfd38423-dfd3-4c0a-90e8-e0eb81419ca9" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.060">
+    <testcase name="Response time is below 5000 ms" time="0.060" classname="01HealthAmpAuthApiHlth01HealthCheckReturns201"/>
+    <testcase name="Status code is 201" time="0.060" classname="01HealthAmpAuthApiHlth01HealthCheckReturns201"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; Auth / API-AUTH-01 Create token with valid credentials" id="64937ed4-9306-4364-a5d6-bec33836e6da" timestamp="2026-12-01T05:05:01.351Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Response time is below 5000 ms" time="0.006" classname="01HealthAmpAuthApiAuth01CreateTokenWithValidCredentials"/>
+    <testcase name="Status code is 200" time="0.006" classname="01HealthAmpAuthApiAuth01CreateTokenWithValidCredentials"/>
+    <testcase name="Response contains a non-empty token" time="0.006" classname="01HealthAmpAuthApiAuth01CreateTokenWithValidCredentials"/>
+  </testsuite>
+  <testsuite name="01 Health &amp; Auth / API-AUTH-02 Create token with invalid credentials" id="52d31f71-b4a8-4639-92d9-231561ef7991" timestamp="2026-12-01T05:05:01.351Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Response time is below 5000 ms" time="0.004" classname="01HealthAmpAuthApiAuth02CreateTokenWithInvalidCredentials"/>
+    <testcase name="No token is returned" time="0.004" classname="01HealthAmpAuthApiAuth02CreateTokenWithInvalidCredentials"/>
+    <testcase name="Reason is 'Bad credentials'" time="0.004" classname="01HealthAmpAuthApiAuth02CreateTokenWithInvalidCredentials"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-01 Create booking" id="eb8768f5-90b2-4888-b7ec-4f4a40cb3359" timestamp="2026-12-01T05:05:01.351Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response time is below 5000 ms" time="0.004" classname="02BookingCrudApiCrud01CreateBooking"/>
+    <testcase name="Status code is 200" time="0.004" classname="02BookingCrudApiCrud01CreateBooking"/>
+    <testcase name="bookingid is a number" time="0.004" classname="02BookingCrudApiCrud01CreateBooking"/>
+    <testcase name="Saved booking matches the request body" time="0.004" classname="02BookingCrudApiCrud01CreateBooking"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-02 Get booking by ID" id="a90ebab8-f09c-44dd-a7ca-fb22f1702bb1" timestamp="2026-12-01T05:05:01.351Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="02BookingCrudApiCrud02GetBookingById"/>
+    <testcase name="Status code is 200" time="0.005" classname="02BookingCrudApiCrud02GetBookingById"/>
+    <testcase name="Response matches booking schema" time="0.005" classname="02BookingCrudApiCrud02GetBookingById"/>
+    <testcase name="Values match the created booking" time="0.005" classname="02BookingCrudApiCrud02GetBookingById"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-03 Filter bookings by name" id="bbd41621-d9cf-48eb-aff0-80c1e5609427" timestamp="2026-12-01T05:05:01.351Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Response time is below 5000 ms" time="0.006" classname="02BookingCrudApiCrud03FilterBookingsByName"/>
+    <testcase name="Status code is 200" time="0.006" classname="02BookingCrudApiCrud03FilterBookingsByName"/>
+    <testcase name="Filtered list contains the created bookingId" time="0.006" classname="02BookingCrudApiCrud03FilterBookingsByName"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-04 Update booking (PUT) with token" id="03a2c4b5-8afc-41fe-b514-0f0b555f05ec" timestamp="2026-12-01T05:05:01.351Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Response time is below 5000 ms" time="0.006" classname="02BookingCrudApiCrud04UpdateBookingPutWithToken"/>
+    <testcase name="Status code is 200" time="0.006" classname="02BookingCrudApiCrud04UpdateBookingPutWithToken"/>
+    <testcase name="All fields are replaced" time="0.006" classname="02BookingCrudApiCrud04UpdateBookingPutWithToken"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-05 Partial update (PATCH) with token" id="80fd0dd6-fd62-4fe6-a587-b3fa0e9265cb" timestamp="2026-12-01T05:05:01.351Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response time is below 5000 ms" time="0.006" classname="02BookingCrudApiCrud05PartialUpdatePatchWithToken"/>
+    <testcase name="Status code is 200" time="0.006" classname="02BookingCrudApiCrud05PartialUpdatePatchWithToken"/>
+    <testcase name="Patched field is changed" time="0.006" classname="02BookingCrudApiCrud05PartialUpdatePatchWithToken"/>
+    <testcase name="Other fields are unchanged" time="0.006" classname="02BookingCrudApiCrud05PartialUpdatePatchWithToken"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-06 Delete booking with token" id="c124a7ba-84e3-4330-b07f-e02c5f9b25f5" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Response time is below 5000 ms" time="0.004" classname="02BookingCrudApiCrud06DeleteBookingWithToken"/>
+    <testcase name="Status code is 201 (documented success code)" time="0.004" classname="02BookingCrudApiCrud06DeleteBookingWithToken"/>
+  </testsuite>
+  <testsuite name="02 Booking CRUD / API-CRUD-07 Get deleted booking returns 404" id="8b635364-2ba2-4be5-894e-c661c38d9b82" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="02BookingCrudApiCrud07GetDeletedBookingReturns404"/>
+    <testcase name="Status code is 404" time="0.005" classname="02BookingCrudApiCrud07GetDeletedBookingReturns404"/>
+  </testsuite>
+  <testsuite name="03 Negative / API-NEG-01 Update without token is forbidden" id="458d062e-aea5-4676-9043-afcf3aa69a0c" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="03NegativeApiNeg01UpdateWithoutTokenIsForbidden"/>
+    <testcase name="Status code is 403" time="0.005" classname="03NegativeApiNeg01UpdateWithoutTokenIsForbidden"/>
+  </testsuite>
+  <testsuite name="03 Negative / API-NEG-02 Delete without token is forbidden" id="44acf091-a223-4e44-ad2d-b30302bc97d4" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="03NegativeApiNeg02DeleteWithoutTokenIsForbidden"/>
+    <testcase name="Status code is 403" time="0.005" classname="03NegativeApiNeg02DeleteWithoutTokenIsForbidden"/>
+  </testsuite>
+  <testsuite name="03 Negative / API-NEG-03 Get non-existent booking returns 404" id="3ae78123-493e-4d41-bf2d-3674772743fd" timestamp="2026-12-01T05:05:01.351Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="03NegativeApiNeg03GetNonExistentBookingReturns404"/>
+    <testcase name="Status code is 404" time="0.005" classname="03NegativeApiNeg03GetNonExistentBookingReturns404"/>
+  </testsuite>
+  <testsuite name="03 Negative / API-NEG-04 Create booking without firstname is rejected" id="e9be1ac4-9df0-4b1d-b4f5-07b259bcaf36" timestamp="2026-12-01T05:05:01.351Z" tests="3" failures="1" errors="0" time="0.005">
+    <testcase name="Response time is below 5000 ms" time="0.005" classname="03NegativeApiNeg04CreateBookingWithoutFirstnameIsRejected"/>
+    <testcase name="Request is rejected (not 2xx)" time="0.005" classname="03NegativeApiNeg04CreateBookingWithoutFirstnameIsRejected"/>
+    <testcase name="Rejected with a client error (4xx)" time="0.005" classname="03NegativeApiNeg04CreateBookingWithoutFirstnameIsRejected">
+      <failure type="AssertionFailure" message="expected 500 to be within 400..499">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae26eb87-2f15-5aea-98ff-e3d438c397a1.]]>
+        <![CDATA[Collection name: Restful-Booker API Tests.]]>
+        <![CDATA[Request name: 03 Negative / API-NEG-04 Create booking without firstname is rejected.]]>
+        <![CDATA[Test description: Rejected with a client error (4xx).]]>
+        <![CDATA[Error message: expected 500 to be within 400..499.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 500 to be within 400..499
+   at Object.eval sandbox-script.js:2:14).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>
