@@ -2,7 +2,7 @@
 
 | Item | Detail |
 |---|---|
-| Dates | `[dd Mmm – dd Mmm 2026]` |
+| Dates | `01 December – 15 December` |
 | Sprint goal | Run the regression suite on both release-candidate builds, log new failures as regression bugs, and publish the Test Summary Report. |
 | Committed stories | US-13 (5 SP) + carry-over from Sprint 1 (if any) |
 
