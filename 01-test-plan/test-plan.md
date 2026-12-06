@@ -88,8 +88,8 @@ All accounts use the password `secret_sauce` (published on the login page).
 | Item | Value |
 |---|---|
 | OS | `[fill in, e.g. Windows 11]` |
-| Browser | Google Chrome `[version]` (primary) |
-| API client | Postman `[version]`; Newman (CI) |
+| Browser | Google Chrome `158.0.8127.108` (primary) |
+| API client | Postman `12.39.1`; Newman (CI) |
 | CI | GitHub Actions (`ubuntu-latest`, Node.js 20) |
 | Defect tracker | Jira Cloud (Free plan), project `SDQA` |
 
