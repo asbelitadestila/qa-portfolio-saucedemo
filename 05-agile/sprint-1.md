@@ -2,7 +2,7 @@
 
 | Item | Detail |
 |---|---|
-| Dates | `01 December – 15 December` |
+| Dates | 01 December – 15 December |
 | Sprint goal | Execute all functional test cases on Build 1.0 (`standard_user`) and run the full API collection; log every defect in Jira. |
 | Committed stories | US-01 … US-12 (32 SP) |
 
