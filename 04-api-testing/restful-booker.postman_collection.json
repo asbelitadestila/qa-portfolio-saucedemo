@@ -1,24 +1,12 @@
 {
   "info": {
-    "_postman_id": "ae26eb87-2f15-5aea-98ff-e3d438c397a1",
+    "_postman_id": "ba4fe6c5-2bcd-4d50-853b-b504e72b148d",
     "name": "Restful-Booker API Tests",
-    "description": "API test suite for https://restful-booker.herokuapp.com \u2014 part of the qa-portfolio-saucedemo project. Run order matters: folders 01 \u2192 02 \u2192 03.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "description": "API test suite for https://restful-booker.herokuapp.com — part of the qa-portfolio-saucedemo project. Run order matters: folders 01 → 02 → 03.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60665623",
+    "_collection_link": "https://go.postman.co/collection/60665623-ba4fe6c5-2bcd-4d50-853b-b504e72b148d?source=collection_link"
   },
-  "event": [
-    {
-      "listen": "test",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "// Collection-level check applied to every request",
-          "pm.test(\"Response time is below \" + pm.environment.get(\"maxResponseTime\") + \" ms\", function () {",
-          "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.environment.get(\"maxResponseTime\")));",
-          "});"
-        ]
-      }
-    }
-  ],
   "item": [
     {
       "name": "01 Health & Auth",
@@ -60,7 +48,8 @@
               ]
             },
             "description": "Smoke check: the API is up before the other tests run. Restful-Booker documents 201 Created for /ping."
-          }
+          },
+          "response": []
         },
         {
           "name": "API-AUTH-01 Create token with valid credentials",
@@ -95,6 +84,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/auth",
               "host": [
@@ -104,17 +102,9 @@
                 "auth"
               ]
             },
-            "description": "US-10 AC1. Saves the token to the environment for later requests.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"username\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-10 AC1. Saves the token to the environment for later requests."
+          },
+          "response": []
         },
         {
           "name": "API-AUTH-02 Create token with invalid credentials",
@@ -147,6 +137,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"{{username}}\",\n    \"password\": \"wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/auth",
               "host": [
@@ -156,17 +155,9 @@
                 "auth"
               ]
             },
-            "description": "US-10 AC2. Negative case: wrong password must not return a token.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"username\": \"{{username}}\",\n    \"password\": \"wrong-password\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-10 AC2. Negative case: wrong password must not return a token."
+          },
+          "response": []
         }
       ]
     },
@@ -224,6 +215,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"{{firstname}}\",\n    \"lastname\": \"{{lastname}}\",\n    \"totalprice\": {{totalprice}},\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2027-01-10\",\n        \"checkout\": \"2027-01-15\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/booking",
               "host": [
@@ -233,17 +233,9 @@
                 "booking"
               ]
             },
-            "description": "US-11 AC1. Generates unique test data in the pre-request script, then saves bookingId.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"firstname\": \"{{firstname}}\",\n    \"lastname\": \"{{lastname}}\",\n    \"totalprice\": {{totalprice}},\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2027-01-10\",\n        \"checkout\": \"2027-01-15\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-11 AC1. Generates unique test data in the pre-request script, then saves bookingId."
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-02 Get booking by ID",
@@ -311,7 +303,8 @@
               ]
             },
             "description": "US-11 AC2. Checks values and JSON schema."
-          }
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-03 Filter bookings by name",
@@ -364,7 +357,8 @@
               ]
             },
             "description": "US-11 AC3. The new booking ID must be in the filtered list."
-          }
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-04 Update booking (PUT) with token",
@@ -406,6 +400,15 @@
                 "value": "token={{token}}"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"Updated\",\n    \"lastname\": \"{{lastname}}\",\n    \"totalprice\": 500,\n    \"depositpaid\": false,\n    \"bookingdates\": {\n        \"checkin\": \"2027-01-10\",\n        \"checkout\": \"2027-01-20\"\n    },\n    \"additionalneeds\": \"Late checkout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/booking/{{bookingId}}",
               "host": [
@@ -416,17 +419,9 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "US-11 AC4. Full update; requires the token cookie.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"firstname\": \"Updated\",\n    \"lastname\": \"{{lastname}}\",\n    \"totalprice\": 500,\n    \"depositpaid\": false,\n    \"bookingdates\": {\n        \"checkin\": \"2027-01-10\",\n        \"checkout\": \"2027-01-20\"\n    },\n    \"additionalneeds\": \"Late checkout\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-11 AC4. Full update; requires the token cookie."
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-05 Partial update (PATCH) with token",
@@ -468,6 +463,15 @@
                 "value": "token={{token}}"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"additionalneeds\": \"Airport transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/booking/{{bookingId}}",
               "host": [
@@ -478,17 +482,9 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "US-11 AC5. Only additionalneeds changes; other fields stay as after the PUT.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"additionalneeds\": \"Airport transfer\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-11 AC5. Only additionalneeds changes; other fields stay as after the PUT."
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-06 Delete booking with token",
@@ -532,7 +528,8 @@
               ]
             },
             "description": "US-11 AC6. Restful-Booker documents 201 Created as the success code for DELETE."
-          }
+          },
+          "response": []
         },
         {
           "name": "API-CRUD-07 Get deleted booking returns 404",
@@ -572,7 +569,8 @@
               ]
             },
             "description": "US-11 AC6. The deleted booking must no longer exist."
-          }
+          },
+          "response": []
         }
       ]
     },
@@ -606,6 +604,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstname\": \"NoAuth\",\n    \"lastname\": \"User\",\n    \"totalprice\": 1,\n    \"depositpaid\": true,\n    \"bookingdates\": { \"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-02\" }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/booking/1",
               "host": [
@@ -616,17 +623,9 @@
                 "1"
               ]
             },
-            "description": "US-12 AC1. No Cookie/Authorization header.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"firstname\": \"NoAuth\",\n    \"lastname\": \"User\",\n    \"totalprice\": 1,\n    \"depositpaid\": true,\n    \"bookingdates\": { \"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-02\" }\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-12 AC1. No Cookie/Authorization header."
+          },
+          "response": []
         },
         {
           "name": "API-NEG-02 Delete without token is forbidden",
@@ -666,7 +665,8 @@
               ]
             },
             "description": "US-12 AC1. No Cookie/Authorization header."
-          }
+          },
+          "response": []
         },
         {
           "name": "API-NEG-03 Get non-existent booking returns 404",
@@ -706,10 +706,16 @@
               ]
             },
             "description": "US-12 AC2."
-          }
-        },
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "99 Known Issues",
+      "item": [
         {
-          "name": "API-NEG-04 Create booking without firstname is rejected",
+          "name": "API-NEG-04 [SDQA-14] Create booking without firstname is rejected",
           "event": [
             {
               "listen": "test",
@@ -738,6 +744,15 @@
                 "value": "application/json"
               }
             ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"lastname\": \"MissingFirstname\",\n    \"totalprice\": 100,\n    \"depositpaid\": true,\n    \"bookingdates\": { \"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-02\" }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/booking",
               "host": [
@@ -747,19 +762,25 @@
                 "booking"
               ]
             },
-            "description": "US-12 AC3. A missing required field is a client error, so a 4xx (e.g. 400 Bad Request) is expected. Record the exact status code you observe. If the API answers with a 5xx, that is a defect: log it in Jira.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"lastname\": \"MissingFirstname\",\n    \"totalprice\": 100,\n    \"depositpaid\": true,\n    \"bookingdates\": { \"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-02\" }\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "description": "US-12 AC3. A missing required field is a client error, so a 4xx (e.g. 400 Bad Request) is expected. Record the exact status code you observe. If the API answers with a 5xx, that is a defect: log it in Jira."
+          },
+          "response": []
         }
       ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Collection-level check applied to every request",
+          "pm.test(\"Response time is below \" + pm.environment.get(\"maxResponseTime\") + \" ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(Number(pm.environment.get(\"maxResponseTime\")));",
+          "});"
+        ]
+      }
     }
   ]
 }
