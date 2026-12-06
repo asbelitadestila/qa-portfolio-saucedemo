@@ -106,9 +106,9 @@ All accounts use the password `secret_sauce` (published on the login page).
 ## 7. Schedule (2 sprints × 1 week)
 | Sprint | Dates | Goal |
 |---|---|---|
-| Sprint 0 | `[dd Mmm – dd Mmm 2026]` | Planning: test plan, backlog, Jira setup, test design |
-| Sprint 1 | `[dd Mmm – dd Mmm 2026]` | Functional testing on Build 1.0 + API testing |
-| Sprint 2 | `[dd Mmm – dd Mmm 2026]` | Regression on Builds 1.1 & 1.2, reporting, retrospective |
+| Sprint 0 | `[01 December – 15 December 2026]` | Planning: test plan, backlog, Jira setup, test design |
+| Sprint 1 | `[01 December – 15 December 2026]` | Functional testing on Build 1.0 + API testing |
+| Sprint 2 | `[01 December – 15 December 2026]` | Regression on Builds 1.1 & 1.2, reporting, retrospective |
 
 ## 8. Defect Management
 - Every defect is logged in Jira (issue type **Bug**) and linked to the failing test case ID.
